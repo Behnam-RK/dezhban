@@ -1,6 +1,11 @@
 Dezhban
 
 Copyright (c) 2026 Behnam RK
+Modifications copyright (c) 2026 Sadra Allahyari
+
+This copy is a modified version of Dezhban (a fork of
+https://github.com/Behnam-RK/dezhban). It has been changed from the
+original; see CHANGELOG.md for the changes.
 
 THIS IS A MODIFIED LICENSE. Part B below is the unmodified text of the
 Hippocratic License 3.0 (Core), published at

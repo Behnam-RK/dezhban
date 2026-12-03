@@ -2,6 +2,14 @@
 
 > Persian *dežbān* (دژبان) — "gatekeeper / garrison guard."
 
+> [!NOTE]
+> **This is a modified fork of [dezhban by Behnam RK](https://github.com/Behnam-RK/dezhban)**,
+> forked from upstream `main` at commit `602ae5d` (v0.15.1). It has been changed
+> from the original; see [CHANGELOG.md](CHANGELOG.md) for what this fork changed.
+> It is not affiliated with or endorsed by the upstream author. Self-upgrade is
+> off until the fork publishes its own signed releases
+> ([docs/usage/upgrade.md](docs/usage/upgrade.md)).
+
 > **Dezhban is dedicated, humbly, to the civilians killed in Iran since
 > December 2025** — shot, executed, or tortured to death by the state for
 > protesting, while that same state cut the country off from the internet so
@@ -174,7 +182,8 @@ using it, the mental model, and contributing.
 ## License
 
 [Hippocratic License 3.0 (Core) with the Dezhban named-entity restriction](LICENSE)
-© 2026 Behnam RK.
+© 2026 Behnam RK. Modifications in this fork © 2026 Sadra Allahyari, under the
+same license, as its section 5.2 requires of derivative works.
 
 This is **not** an OSI-approved open source license, and it is not MIT. Part A
 of `LICENSE` withholds any grant from the IRGC, the Ministry of Intelligence,
