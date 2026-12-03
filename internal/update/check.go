@@ -8,8 +8,10 @@ import (
 	"strings"
 )
 
-// Repo is the GitHub repository releases are published under.
-const Repo = "Behnam-RK/dezhban"
+// Repo is the GitHub repository releases are published under: this fork, not
+// upstream Behnam-RK/dezhban. Nothing contacts it until a release key is
+// configured (see Configured in sig.go).
+const Repo = "sadra-allahyari/dezhban"
 
 // apiLatestURL is a var, not a const, so tests can point it at an
 // httptest server instead of the real GitHub API.
@@ -44,6 +46,9 @@ type ghRelease struct {
 //
 // httpClient lets callers set a short timeout; nil uses http.DefaultClient.
 func Check(currentVersion string, httpClient *http.Client) (CheckResult, error) {
+	if !Configured() {
+		return CheckResult{}, ErrNoReleaseKey
+	}
 	if httpClient == nil {
 		httpClient = http.DefaultClient
 	}

@@ -59,6 +59,20 @@ func cmdUpgrade(args []string) int {
 		return 2
 	}
 	sub, rest := args[0], args[1:]
+	// No release key, no updater. Refused here, before root and before any
+	// network, so neither the CLI nor the GUI's `upgrade check --json` poll
+	// contacts anything. apply is included even though it only reads the
+	// staging directory: a .pkg staged by an older build was verified against
+	// a key this build no longer trusts (upstream's), and must not be installed
+	// on the strength of that. can-activate is local-only and stays available
+	// for scripts/install.sh.
+	switch sub {
+	case "check", "download", "apply":
+		if !update.Configured() {
+			fmt.Fprintf(os.Stderr, "upgrade %s: %v\n", sub, update.ErrNoReleaseKey)
+			return 1
+		}
+	}
 	switch sub {
 	case "check":
 		return cmdUpgradeCheck(rest)

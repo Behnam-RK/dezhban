@@ -12,6 +12,20 @@ thing with one confirmation and relaunches the app for you afterward.
 This page explains what each step actually does and why it's split the way
 it is — the split is the whole safety story.
 
+## Self-upgrade is off in this fork
+
+This build is a fork of upstream dezhban and does not have a release signing
+key of its own yet. It no longer trusts upstream's key, because that would let
+`upgrade` install upstream's releases over the fork. Until the fork publishes
+signed releases, `upgrade check`, `upgrade download` and `upgrade apply` all
+refuse with "self-upgrade is disabled in this build" **before contacting
+anything**, and the menubar app's background check reports nothing.
+`upgrade can-activate` still works, because it only reads local state.
+
+To upgrade meanwhile, build from source and reinstall (see
+[install.md](install.md)). Everything below describes how the updater works once
+a release key is configured.
+
 ## Why check, download, and apply are three separate steps
 
 `dezhban upgrade check` is the **only network call anywhere in this path**,

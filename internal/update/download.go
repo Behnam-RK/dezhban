@@ -43,6 +43,9 @@ const maxAssetBytes = 512 << 20 // 512 MiB
 // mismatch returns an error and applies nothing; the caller owns cleaning up
 // dir, this function never deletes anything on its own.
 func Download(dir, version string, httpClient *http.Client) (pkgPath string, err error) {
+	if !Configured() {
+		return "", ErrNoReleaseKey
+	}
 	if httpClient == nil {
 		httpClient = http.DefaultClient
 	}

@@ -7,6 +7,7 @@ import (
 )
 
 func TestCheck(t *testing.T) {
+	testKeypair(t) // Check refuses outright without a release key
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(`{"tag_name":"v0.5.0","html_url":"https://example/releases/tag/v0.5.0"}`))
 	}))
